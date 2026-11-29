@@ -1,0 +1,18 @@
+EXPERIMENT 1 - three scenarios
+scenario                              algorithm  length  expanded  time(ms)
+A: open field                         Dijkstra       50       888      2.07
+A: open field                         A*             50        51      0.19
+B: 25% random obstacles (seed 1)      Dijkstra       78      1226      2.53
+B: 25% random obstacles (seed 1)      A*             78       203      0.48
+C: wall with a gap                    Dijkstra       77      1441      3.17
+C: wall with a gap                    A*             77       705      1.54
+
+EXPERIMENT 2 - 200 random 50x50 maps per density, start (0,0) -> goal (49,49)
+ density  solvable  Dij nodes  A* nodes   Dij ms   A* ms  A* saving
+    0.00       200       2500        99     5.27    0.22        96%
+    0.10       191       2252       200     4.71    0.50        91%
+    0.20       174       1996       277     4.11    0.63        86%
+    0.30        97       1697       374     3.37    0.71        78%
+    0.35        50       1424       633     2.94    1.39        56%
+
+All runs: Dijkstra and A* returned the same path length as the BFS check.
